@@ -1,12 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-
-interface FormData {
-  initialInvestment: string,
-  annualInvestment: string,
-  expectedReturn: string, 
-  duration: string, 
-}
 
 @Component({
   selector: 'app-user-input',
@@ -16,25 +9,19 @@ interface FormData {
   styleUrl: './user-input.component.css'
 })
 export class UserInputComponent {
+  @Output() calculate = new EventEmitter< { initialInvestment: number, duration: number, expectedReturn: number, annualInvestment: number }>();
+
   protected initialInvestment = '0';
   protected annualInvestment = '0';
   protected expectedReturn = '5';
   protected duration = '0';
 
-  private formData : FormData = {
-    initialInvestment: "",
-    annualInvestment: "",
-    expectedReturn: "", 
-    duration: "", 
-  }
-
   onSubmit(){
-    this.formData = {
-      initialInvestment : this.initialInvestment,
-      annualInvestment: this.annualInvestment,
-      expectedReturn: this.expectedReturn, 
-      duration: this.duration, 
-    }
-    console.log(this.formData)
+    this.calculate.emit( {
+      initialInvestment : +this.initialInvestment,
+      annualInvestment: +this.annualInvestment,
+      expectedReturn: +this.expectedReturn, 
+      duration: +this.duration, 
+    });
   }
 }

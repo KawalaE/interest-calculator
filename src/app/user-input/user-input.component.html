@@ -2,27 +2,24 @@
     <div class="input-group">
         <p>
             <label for="initial-investment">Initial Investment</label>
-            <input name="initialInvestment" [(ngModel)]="initialInvestment" id="initial-investment" type="number">
+            <input id="initial-investment" name="initial-investment" type="number" [(ngModel)]="initialInvestment"/>
         </p>
         <p>
             <label for="annual-investment">Annual Investment</label>
-            <input name="annual-investment" [(ngModel)]="annualInvestment" id="annual-investment" type="number">
+            <input id="annual-investment" name="annual-investment" type="number" [(ngModel)]="annualInvestment"/>
         </p>
     </div>
-
-    <div class="input-group">
+        <div class="input-group">
         <p>
             <label for="expected-return">Expected Return</label>
-            <input name="expected-return" [(ngModel)]="expectedReturn" id="expected-return" type="number">
+            <input id="expected-return" name="expected-return" type="number" [(ngModel)]="expectedReturn"/>
         </p>
         <p>
             <label for="duration">Duration</label>
-            <input name="duration" [(ngModel)]="duration" id="duration" type="number">
+            <input id="duration" name="duration" type="number" [(ngModel)]="duration"/>
         </p>
     </div>
-
     <p>
-        <button type="submit">Calculate</button>
+        <button>Calculate</button>
     </p>
-
 </form>
