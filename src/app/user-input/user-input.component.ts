@@ -1,16 +1,13 @@
-import { Component, output, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import InvestmentInput from '../investment-input.model';
+import { Component, inject, signal } from '@angular/core';
+import { InvestmentService } from '../investment.service';
 
 @Component({
   selector: 'app-user-input',
-  standalone: true,
-  imports: [FormsModule],
   templateUrl: './user-input.component.html',
   styleUrl: './user-input.component.css'
 })
 export class UserInputComponent {
-  calculate = output<InvestmentInput>()
+  private investmentService = inject(InvestmentService);
   
   protected initialInvestment = signal('0');
   protected annualInvestment = signal('0');
@@ -18,7 +15,7 @@ export class UserInputComponent {
   protected duration = signal('0');
 
   onSubmit(){
-    this.calculate.emit( {
+    this.investmentService.calculateInvestmentResults( {
       initialInvestment : +this.initialInvestment(),
       annualInvestment: +this.annualInvestment(),
       expectedReturn: +this.expectedReturn(), 
@@ -29,6 +26,5 @@ export class UserInputComponent {
     this.annualInvestment.set('0');
     this.expectedReturn.set('5');
     this.duration.set('10')
-
   }
 }
